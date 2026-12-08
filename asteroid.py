@@ -12,6 +12,7 @@ class Asteroid(CircleShape):
 
     def update(self, dt:float) -> None:
         self.position += self.velocity * dt
+        self.screen_warp()
 
     def split(self) -> None:
         self.kill() #988 Lifeline - If you need emotional support, reach out to the ...

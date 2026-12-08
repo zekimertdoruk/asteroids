@@ -1,6 +1,6 @@
 import pygame
 from circleshape import CircleShape
-from constants import PLAYER_RADIUS,PLAYER_SPEED,PLAYER_TURN_SPEED,PLAYER_SHOOT_SPEED,PLAYER_SHOOT_COOLDOWN_SECONDS,LINE_WIDTH
+from constants import *
 from shot import Shot
 
 class Player(CircleShape):
@@ -50,3 +50,4 @@ class Player(CircleShape):
             self.move(-dt)
         if keys[pygame.K_SPACE]:
             self.shoot()
+        self.screen_warp()

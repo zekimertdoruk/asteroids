@@ -11,6 +11,7 @@ def main():
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     clock = pygame.time.Clock()
     dt = 0.0
+    score = 0.0
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
@@ -31,11 +32,13 @@ def main():
             if player.collides_with(asteroid):
                 log_event("player_hit")
                 print("Game over!")
+                print(f"Your score: {int(score)*1000}")
                 sys.exit()
         for asteroid in asteroids:
             for shot in shots:
                 if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
+                    score += 200
                     asteroid.split()
                     shot.kill()
         screen.fill("black")
@@ -43,6 +46,7 @@ def main():
             sprite.draw(screen)
         pygame.display.flip()
         dt = clock.tick(60) / 1000
+        score += dt
 
 if __name__ == "__main__":
     main()
